@@ -1,0 +1,35 @@
+{
+    "manifest_version": 3,
+    "name": "YouTube Subtitle Translator",
+    "version": "1.0",
+    "description": "Play YouTube subtitles as audio in real-time using Google TTS",
+    "permissions": [
+      "activeTab",
+      "scripting",
+      "tabs",
+      "storage"
+    ],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "host_permissions": [
+      "https://translate.google.com/*",
+      "https://api.allorigins.win/*",
+      "http://localhost:5000/*"
+    ],
+    "action": {
+      "default_popup": "popup/popup.html",
+      "default_icon": "icon.png"
+    },
+    "content_scripts": [
+      {
+        "matches": [
+          "*://*.youtube.com/*"
+        ],
+        "js": [
+          "content.js"
+        ],
+        "run_at": "document_end"
+      }
+    ]
+  }

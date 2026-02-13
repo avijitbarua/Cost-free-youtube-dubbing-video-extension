@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text to Speech</title>
+</head>
+<body>
+    <h1>Text to Speech Example</h1>
+    <input type="text" name="text" placeholder="Enter text here" />
+    <a href="#" class="say">Say it!</a>
+    <audio id="speechAudio" class="speech" controls></audio>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
+    <script>
+        $(function() {
+            $('a.say').on('click', function(e) {
+                e.preventDefault(); // Prevent the default link behavior
+                
+                var text = $('input[name="text"]').val(); // Get the text input
+                text = encodeURIComponent(text); // URL-encode the text
+
+                if (!text) {
+                    alert("Please enter some text");
+                    return;
+                }
+
+                // Construct the URL to the Flask server
+                var url = `http://127.0.0.1:5000/tts?text=${text}`;
+                
+                // Set the audio source and play it
+                $('#speechAudio').attr('src', url).get(0).play();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2635 @@
+1
+00:00:00,719 --> 00:00:02,720
+Hello everyone Assalamu Alaikum I am
+
+2
+00:00:02,720 --> 00:00:04,240
+Mujifa Rahman welcoming you all in
+
+3
+00:00:04,240 --> 00:00:06,400
+today's new lecture video today
+
+4
+00:00:06,400 --> 00:00:07,839
+we will see Chapter One of Distributed Database
+
+5
+00:00:07,839 --> 00:00:09,920
+Management System. In
+
+6
+00:00:09,920 --> 00:00:12,400
+Chapter One we will mainly see why we will use this
+
+7
+00:00:12,400 --> 00:00:14,000
+Distributed Database Management
+
+8
+00:00:14,000 --> 00:00:16,320
+System. We will see what is its purpose.
+
+9
+00:00:16,320 --> 00:00:19,119
+Earlier we
+
+10
+00:00:19,119 --> 00:00:21,439
+read about databases. That is, there was a
+
+11
+00:00:21,439 --> 00:00:23,920
+centralized database.
+
+12
+00:00:23,920 --> 00:00:26,080
+Why should we use a distributed database instead of a centralized database? In this
+
+13
+00:00:26,080 --> 00:00:28,560
+chapter, those purposes are mainly
+
+14
+00:00:28,560 --> 00:00:33,600
+highlighted. Let's see quickly
+
+15
+00:00:33,600 --> 00:00:35,440
+what is the difference between centralized computing and distributed computing.
+
+16
+00:00:35,440 --> 00:00:37,840
+First of all, centralized computing has a
+
+17
+00:00:37,840 --> 00:00:40,040
+single number of
+
+18
+00:00:40,040 --> 00:00:43,760
+processing elements. All components like
+
+19
+00:00:43,760 --> 00:00:47,360
+server, database and connected or controlled
+
+20
+00:00:47,360 --> 00:00:50,640
+by this central hub, that is, the
+
+21
+00:00:50,640 --> 00:00:52,399
+computers that we used earlier or the
+
+22
+00:00:52,399 --> 00:00:55,039
+ones that were there earlier.  What would happen there is
+
+23
+00:00:55,039 --> 00:00:57,440
+a specific element through a single processor,
+
+24
+00:00:57,440 --> 00:00:59,440
+this single number of
+
+25
+00:00:59,440 --> 00:01:01,280
+processing elements means that
+
+26
+00:01:01,280 --> 00:01:03,680
+they
+
+27
+00:01:03,680 --> 00:01:06,960
+could process a specific number of single elements at a time and what would happen to that is that it was
+
+28
+00:01:06,960 --> 00:01:10,159
+connected or controlled by this
+
+29
+00:01:10,159 --> 00:01:13,200
+central hub, through the central hub,
+
+30
+00:01:13,200 --> 00:01:15,360
+it was handled or
+
+31
+00:01:15,360 --> 00:01:17,680
+controlled or connected. Do you
+
+32
+00:01:17,680 --> 00:01:20,320
+see the work of distributed computing
+
+33
+00:01:20,320 --> 00:01:22,840
+that is a number of autonomous processing
+
+34
+00:01:22,840 --> 00:01:25,360
+elements and interconnected by a
+
+35
+00:01:25,360 --> 00:01:28,560
+computer network and that cooperate
+
+36
+00:01:28,560 --> 00:01:32,320
+in performing assigned tasks, that is,
+
+37
+00:01:32,320 --> 00:01:34,400
+distributed computing is a
+
+38
+00:01:34,400 --> 00:01:36,479
+collection of many independent computers
+
+39
+00:01:36,479 --> 00:01:39,400
+that are interconnected through a network
+
+40
+00:01:39,400 --> 00:01:41,840
+and they can work together. This
+
+41
+00:01:41,840 --> 00:01:44,079
+means that this
+
+42
+00:01:44,079 --> 00:01:45,920
+interconnected means
+
+43
+00:01:45,920 --> 00:01:46,880
+that one computer
+
+44
+00:01:46,880 --> 00:01:48,079
+is connected to another computer
+
+45
+00:01:48,079 --> 00:01:49,680
+through a network and since they are
+
+46
+00:01:49,680 --> 00:01:51,759
+connected,
+
+47
+00:01:51,759 --> 00:01:54,000
+they can do the tasks that they need to do by sharing resources among themselves.  It can be done
+
+48
+00:01:54,000 --> 00:01:58,479
+very easily, that is,
+
+49
+00:01:58,479 --> 00:02:00,880
+through distributed computing. This is the basic difference between computing and
+
+50
+00:02:00,880 --> 00:02:02,759
+distributed computing. The
+
+51
+00:02:02,759 --> 00:02:05,840
+word distributed is
+
+52
+00:02:05,840 --> 00:02:09,280
+associated with these four components,
+
+53
+00:02:09,280 --> 00:02:12,560
+that is, processing logic function, data
+
+54
+00:02:12,560 --> 00:02:14,480
+control, that is, the distributed
+
+55
+00:02:14,480 --> 00:02:16,160
+system fulfills these four
+
+56
+00:02:16,160 --> 00:02:17,520
+components or these four
+
+57
+00:02:17,520 --> 00:02:20,319
+requirements.
+
+58
+00:02:20,319 --> 00:02:22,720
+Now, we have
+
+59
+00:02:22,720 --> 00:02:24,800
+seen centralized computing. Now, let's see
+
+60
+00:02:24,800 --> 00:02:27,280
+what a centralized database system actually is. A
+
+61
+00:02:27,280 --> 00:02:30,400
+centralized database system is where
+
+62
+00:02:30,400 --> 00:02:33,840
+data used by the system is stored and
+
+63
+00:02:33,840 --> 00:02:40,000
+managed in a single location. In the
+
+64
+00:02:40,000 --> 00:02:42,879
+case of a single centralized database, there are many sources, meaning there
+
+65
+00:02:42,879 --> 00:02:45,680
+are many resources or there is a lot of data
+
+66
+00:02:45,680 --> 00:02:48,319
+that is stored in a database,
+
+67
+00:02:48,319 --> 00:02:51,599
+meaning it has to be stored in a single location, like
+
+68
+00:02:51,599 --> 00:02:53,920
+here, CDS.  There is nothing to be confused about,
+
+69
+00:02:53,920 --> 00:02:56,280
+this is a centralized database
+
+70
+00:02:56,280 --> 00:02:57,959
+system.
+
+71
+00:02:57,959 --> 00:03:00,400
+What is centralized? There are three
+
+72
+00:03:00,400 --> 00:03:01,599
+clients here, client one, client two, and client
+
+73
+00:03:01,599 --> 00:03:03,120
+three. The information of these three
+
+74
+00:03:03,120 --> 00:03:04,480
+clients is
+
+75
+00:03:04,480 --> 00:03:06,720
+stored in a single database.
+
+76
+00:03:06,720 --> 00:03:08,400
+This is a centralized database. This means that
+
+77
+00:03:08,400 --> 00:03:10,800
+everyone's information is
+
+78
+00:03:10,800 --> 00:03:12,319
+stored in a single location. This
+
+79
+00:03:12,319 --> 00:03:13,959
+is a centralized
+
+80
+00:03:13,959 --> 00:03:17,200
+database. Now let's see what happens here
+
+81
+00:03:17,200 --> 00:03:19,440
+in a distributed database system. A distributed database is a
+
+82
+00:03:19,440 --> 00:03:22,400
+collection of multiple logically inter-
+
+83
+00:03:22,400 --> 00:03:25,519
+related databases distributed over a
+
+84
+00:03:25,519 --> 00:03:28,239
+computer network. In other words, what happens here? In the
+
+85
+00:03:28,239 --> 00:03:30,319
+case of a distributed database,
+
+86
+00:03:30,319 --> 00:03:33,120
+everyone has a single,
+
+87
+00:03:33,120 --> 00:03:34,480
+independent computer or
+
+88
+00:03:34,480 --> 00:03:36,799
+independent client. They have their
+
+89
+00:03:36,799 --> 00:03:39,360
+own database. All the
+
+90
+00:03:39,360 --> 00:03:41,680
+data is stored there through a computer
+
+91
+00:03:41,680 --> 00:03:44,400
+network. For example, as
+
+92
+00:03:44,400 --> 00:03:46,400
+shown here, it is a central
+
+93
+00:03:46,400 --> 00:03:48,239
+network or communication network. And
+
+94
+00:03:48,239 --> 00:03:51,480
+these are the clients. We have
+
+95
+00:03:51,480 --> 00:03:54,959
+four of them. Here, everyone has their
+
+96
+00:03:54,959 --> 00:03:58,080
+own.  There is a database and all the
+
+97
+00:03:58,080 --> 00:04:00,400
+databases are their own or are they shareable with each other.
+
+98
+00:04:00,400 --> 00:04:04,480
+Which one is shared?
+
+99
+00:04:06,159 --> 00:04:07,680
+They are connected to each other through a central network or communication network.
+
+100
+00:04:07,680 --> 00:04:08,720
+This is a
+
+101
+00:04:08,720 --> 00:04:11,280
+distributed database.
+
+102
+00:04:11,280 --> 00:04:12,959
+What is the database? There will be a single
+
+103
+00:04:12,959 --> 00:04:16,079
+database and all the
+
+104
+00:04:16,079 --> 00:04:18,880
+clients or whatever the purpose is, the
+
+105
+00:04:18,880 --> 00:04:21,519
+data will be in a central database.
+
+106
+00:04:21,519 --> 00:04:23,600
+But in the case of distributed, there will be a
+
+107
+00:04:23,600 --> 00:04:25,600
+single database for everyone,
+
+108
+00:04:25,600 --> 00:04:27,840
+but they will be interrelated.
+
+109
+00:04:27,840 --> 00:04:30,000
+This is the difference. So far we have been
+
+110
+00:04:30,000 --> 00:04:31,840
+looking at centralized databases and
+
+111
+00:04:31,840 --> 00:04:35,360
+distributed databases. Now let's see
+
+112
+00:04:35,360 --> 00:04:37,520
+what a distributed database management system actually is. This distributed
+
+113
+00:04:37,520 --> 00:04:39,840
+database management system or what is
+
+114
+00:04:39,840 --> 00:04:42,400
+called DDMS in short is a
+
+115
+00:04:42,400 --> 00:04:45,040
+software that manages the
+
+116
+00:04:45,040 --> 00:04:47,120
+distributed database, that is, the
+
+117
+00:04:47,120 --> 00:04:49,919
+distributed database DB. There is
+
+118
+00:04:49,919 --> 00:04:51,280
+nothing to be confused about.  Distributed Database is
+
+119
+00:04:51,280 --> 00:04:54,560
+written in short and provides an
+
+120
+00:04:54,560 --> 00:04:57,960
+access mechanism that makes
+
+121
+00:04:57,960 --> 00:05:00,560
+distribution transparent to the user, that is, a
+
+122
+00:05:00,560 --> 00:05:02,080
+distributed management
+
+123
+00:05:02,080 --> 00:05:05,680
+system, which is a software that
+
+124
+00:05:05,680 --> 00:05:07,440
+manages a distributed database,
+
+125
+00:05:07,440 --> 00:05:09,520
+meaning how it interacts with multiple databases through a
+
+126
+00:05:09,520 --> 00:05:11,280
+central network or central
+
+127
+00:05:11,280 --> 00:05:14,000
+communication,
+
+128
+00:05:14,000 --> 00:05:16,720
+and what it
+
+129
+00:05:16,720 --> 00:05:19,120
+provides, as we were
+
+130
+00:05:19,120 --> 00:05:21,840
+looking at the previous example or the previous picture, but
+
+131
+00:05:21,840 --> 00:05:25,280
+it is
+
+132
+00:05:25,280 --> 00:05:27,440
+not given in different countries, this is one country, this is one country, this is
+
+133
+00:05:27,440 --> 00:05:29,919
+one country, this is one country, then
+
+134
+00:05:29,919 --> 00:05:31,919
+when we connect the database from four places to one
+
+135
+00:05:31,919 --> 00:05:33,919
+place, it will be
+
+136
+00:05:33,919 --> 00:05:36,560
+presented to the user on a single page.
+
+137
+00:05:36,560 --> 00:05:39,280
+This is the work of the distributed
+
+138
+00:05:39,280 --> 00:05:41,120
+database management system, the
+
+139
+00:05:41,120 --> 00:05:43,039
+software that handles it,
+
+140
+00:05:43,039 --> 00:05:44,880
+this is the last line that is said to be the
+
+141
+00:05:44,880 --> 00:05:47,520
+access mechanism that makes the
+
+142
+00:05:47,520 --> 00:05:49,440
+distribution transparent to the
+
+143
+00:05:49,440 --> 00:05:52,479
+users.  That is, the user will not be able to understand that
+
+144
+00:05:52,479 --> 00:05:56,560
+different types of data are coming from different resources from multiple places. He will be
+
+145
+00:06:04,400 --> 00:06:07,120
+getting a glimpse of whatever data or information he needs about the resource he wants. Transparent
+
+146
+00:06:07,120 --> 00:06:10,160
+means that the data that we
+
+147
+00:06:10,160 --> 00:06:11,919
+bring from one place to another, the
+
+148
+00:06:11,919 --> 00:06:15,280
+implementation, the processing, are being
+
+149
+00:06:15,280 --> 00:06:16,880
+hidden.
+
+150
+00:06:16,880 --> 00:06:19,840
+Transparency or transparent process.
+
+151
+00:06:19,840 --> 00:06:22,319
+Later, we will
+
+152
+00:06:22,319 --> 00:06:25,600
+discuss more details about transparency. Now, let's
+
+153
+00:06:25,600 --> 00:06:28,720
+see the file system. For example, we
+
+154
+00:06:28,720 --> 00:06:32,319
+often use Excel files, doc files,
+
+155
+00:06:32,319 --> 00:06:34,600
+or different types of files. We fold
+
+156
+00:06:34,600 --> 00:06:37,280
+them into different folders and
+
+157
+00:06:37,280 --> 00:06:38,880
+save them so that we
+
+158
+00:06:38,880 --> 00:06:42,400
+can reuse them later.
+
+159
+00:06:42,400 --> 00:06:44,800
+When do we use this file? For example, when we
+
+160
+00:06:44,800 --> 00:06:46,479
+think about Excel, when do we use Excel? When
+
+161
+00:06:46,479 --> 00:06:48,560
+we have a lot of data and
+
+162
+00:06:48,560 --> 00:06:50,479
+we have to store them, we
+
+163
+00:06:50,479 --> 00:06:53,759
+can use Excel very easily.  For
+
+164
+00:06:53,759 --> 00:07:00,400
+example, if
+
+165
+00:07:02,160 --> 00:07:03,440
+we want to store 10, 20, 30, 400,000 pieces of information or data,
+
+166
+00:07:03,440 --> 00:07:05,599
+we
+
+167
+00:07:05,599 --> 00:07:08,000
+can store it very easily in Excel. If we have
+
+168
+00:07:08,000 --> 00:07:10,880
+more than that, say 10, 20, 30, 400,000 pieces of information or data,
+
+169
+00:07:10,880 --> 00:07:13,120
+we have to store it in this
+
+170
+00:07:13,120 --> 00:07:16,479
+file system. In that case, when we go to store it in this file system,
+
+171
+00:07:16,479 --> 00:07:19,440
+we have to face a lot of
+
+172
+00:07:19,440 --> 00:07:21,280
+problems, that is, managing that data
+
+173
+00:07:21,280 --> 00:07:23,520
+or
+
+174
+00:07:23,520 --> 00:07:26,000
+finding any data. Can we
+
+175
+00:07:26,000 --> 00:07:27,280
+find any data with Excel
+
+176
+00:07:27,280 --> 00:07:29,360
+through queries? But
+
+177
+00:07:29,360 --> 00:07:33,440
+through queries from the database, we can very easily
+
+178
+00:07:33,440 --> 00:07:35,440
+find the specific data that we need. So, there can be
+
+179
+00:07:35,440 --> 00:07:40,039
+various types of problems. For example, there is
+
+180
+00:07:40,039 --> 00:07:42,639
+no query for the file system or
+
+181
+00:07:42,639 --> 00:07:44,240
+for managing multiple data. Therefore,
+
+182
+00:07:44,240 --> 00:07:46,560
+instead of the file system, we use this database.
+
+183
+00:07:46,560 --> 00:07:49,039
+From here, you will see two types of questions.
+
+184
+00:07:49,039 --> 00:07:51,120
+That is, the disadvantages of the
+
+185
+00:07:51,120 --> 00:07:52,800
+file system. Why are
+
+186
+00:07:52,800 --> 00:07:55,199
+we using the file system? As I said, if there is multiple pieces of
+
+187
+00:07:55,199 --> 00:08:00,240
+information, we have to store multiple pieces of data.
+
+188
+00:08:00,240 --> 00:08:02,560
+Database is better than our file system but one thing to remember is that
+
+189
+00:08:02,560 --> 00:08:04,319
+if we have less data then
+
+190
+00:08:04,319 --> 00:08:06,639
+we will use file system because there will be
+
+191
+00:08:06,639 --> 00:08:09,720
+a cost in our database because if we want to
+
+192
+00:08:09,720 --> 00:08:12,319
+store multiple information in one place then
+
+193
+00:08:12,319 --> 00:08:14,319
+we have a problem
+
+194
+00:08:14,319 --> 00:08:16,479
+but this file system that excel sheet which I
+
+195
+00:08:16,479 --> 00:08:19,039
+was talking about is completely free I do
+
+196
+00:08:19,039 --> 00:08:21,680
+n't feel any problem there so these
+
+197
+00:08:21,680 --> 00:08:23,840
+are disadvantages you can try
+
+198
+00:08:23,840 --> 00:08:25,599
+another question that
+
+199
+00:08:25,599 --> 00:08:28,160
+compare between database and file system
+
+200
+00:08:28,160 --> 00:08:30,639
+you will see this question
+
+201
+00:08:30,639 --> 00:08:33,399
+come now let's see data delivery
+
+202
+00:08:33,399 --> 00:08:35,839
+alternatives data delivery alternatives can be
+
+203
+00:08:35,839 --> 00:08:38,240
+divided into three parts one is
+
+204
+00:08:38,240 --> 00:08:40,159
+delivery mode one is frequency
+
+205
+00:08:40,159 --> 00:08:43,640
+another is communication methods
+
+206
+00:08:43,640 --> 00:08:46,320
+delivery modes there are three parts that
+
+207
+00:08:46,320 --> 00:08:49,360
+are pull only push only and hybrid
+
+208
+00:08:49,360 --> 00:08:51,440
+what is this pull only push only and hybrid
+
+209
+00:08:51,440 --> 00:08:54,800
+now let's see pull only is data
+
+210
+00:08:54,800 --> 00:08:56,959
+delivery starts with request means
+
+211
+00:08:56,959 --> 00:08:59,200
+when a user makes a request for some data
+
+212
+00:08:59,200 --> 00:09:01,600
+in that case  That is, it will be
+
+213
+00:09:01,600 --> 00:09:04,000
+pull only and when no request is made, the
+
+214
+00:09:04,000 --> 00:09:06,160
+system will respond to it. That is,
+
+215
+00:09:06,160 --> 00:09:08,720
+push only and hybrid is a
+
+216
+00:09:08,720 --> 00:09:11,600
+mix of both pull and push, that is, the
+
+217
+00:09:11,600 --> 00:09:13,680
+user will make a request and the system will
+
+218
+00:09:13,680 --> 00:09:16,240
+respond to it. This is hybrid.
+
+219
+00:09:16,240 --> 00:09:18,320
+Now we will see the frequency.
+
+220
+00:09:18,320 --> 00:09:19,839
+In frequency, which I said has
+
+221
+00:09:19,839 --> 00:09:21,600
+three parts, it is
+
+222
+00:09:21,600 --> 00:09:24,640
+periodic, conditional and ad hoc or it is
+
+223
+00:09:24,640 --> 00:09:28,000
+called irregular. Is periodic the data
+
+224
+00:09:28,000 --> 00:09:29,760
+delivery starts after a specific interval? The
+
+225
+00:09:29,760 --> 00:09:32,320
+interval is the
+
+226
+00:09:32,320 --> 00:09:35,200
+time between two events. What does periodic mean?
+
+227
+00:09:35,200 --> 00:09:39,600
+We will specify the time that we will specify. That is, the
+
+228
+00:09:39,600 --> 00:09:42,240
+data delivery starts after a specific
+
+229
+00:09:42,240 --> 00:09:44,320
+interval. That
+
+230
+00:09:44,320 --> 00:09:46,560
+is, the data will be delivered after a specific time.
+
+231
+00:09:46,560 --> 00:09:49,440
+So, it is conditional when a specific condition arises. That is,
+
+232
+00:09:49,440 --> 00:09:52,000
+when a
+
+233
+00:09:52,000 --> 00:09:54,640
+condition is fulfilled, if
+
+234
+00:09:54,640 --> 00:09:57,360
+our user wants any data, then
+
+235
+00:09:57,360 --> 00:10:00,800
+that data will be delivered.  Then it will be delivered
+
+236
+00:10:00,800 --> 00:10:02,880
+and ad hoc or irregular is any
+
+237
+00:10:02,880 --> 00:10:04,720
+interval. What does any
+
+238
+00:10:04,720 --> 00:10:06,160
+interval mean? Interval means the
+
+239
+00:10:06,160 --> 00:10:08,959
+time between two events, so at any time the
+
+240
+00:10:08,959 --> 00:10:12,080
+data can go to the user, right? This is what
+
+241
+00:10:12,080 --> 00:10:14,800
+ad hoc or irregular means. If you
+
+242
+00:10:14,800 --> 00:10:16,800
+want to understand it a little easier, let me
+
+243
+00:10:16,800 --> 00:10:20,320
+give you an example. Suppose
+
+244
+00:10:20,320 --> 00:10:23,680
+a user goes to a bank and
+
+245
+00:10:23,680 --> 00:10:25,519
+wants to open a DPS. In
+
+246
+00:10:25,519 --> 00:10:27,279
+that case, what happens to him when he opens a DPS?
+
+247
+00:10:27,279 --> 00:10:29,279
+After a certain period of time, he
+
+248
+00:10:29,279 --> 00:10:31,600
+decides a certain amount and
+
+249
+00:10:31,600 --> 00:10:35,680
+gives it to the bank as his DPS.
+
+250
+00:10:35,680 --> 00:10:37,920
+This is the work that he does at a certain time. It
+
+251
+00:10:37,920 --> 00:10:40,000
+means that if he gives it in one month,
+
+252
+00:10:40,000 --> 00:10:41,680
+he will not give it again in this month and will give it again in the next month.
+
+253
+00:10:41,680 --> 00:10:43,120
+This is what
+
+254
+00:10:43,120 --> 00:10:45,120
+periodic means. It means that he does the work at a certain time. Is it
+
+255
+00:10:45,120 --> 00:10:52,720
+conditional? Suppose the same example where the
+
+256
+00:10:52,720 --> 00:10:56,000
+manager of the bank goes to open a DPS and says that no
+
+257
+00:10:56,000 --> 00:10:58,240
+DPS can be opened below the minimum of 5000 taka.
+
+258
+00:10:58,240 --> 00:11:00,320
+This is the condition that arises.  One
+
+259
+00:11:00,320 --> 00:11:03,120
+is conditional and the other is ad hoc
+
+260
+00:11:03,120 --> 00:11:06,160
+or irregular. Suppose a user is
+
+261
+00:11:06,160 --> 00:11:08,880
+doing DPS, that means to
+
+262
+00:11:08,880 --> 00:11:10,399
+use it later as per his need.
+
+263
+00:11:10,399 --> 00:11:12,399
+So what can he do at any time? He
+
+264
+00:11:12,399 --> 00:11:14,640
+can break the DPS
+
+265
+00:11:14,640 --> 00:11:16,880
+as per his need. This is what this work is called ad
+
+266
+00:11:16,880 --> 00:11:20,399
+hoc or irregular. These three parts are
+
+267
+00:11:20,399 --> 00:11:23,920
+surely understood. Now, the last
+
+268
+00:11:23,920 --> 00:11:26,000
+delivery alternative is the
+
+269
+00:11:26,000 --> 00:11:28,560
+communication method. It can be of two types. One is
+
+270
+00:11:28,560 --> 00:11:30,440
+unique. The other is
+
+271
+00:11:30,440 --> 00:11:34,160
+multicast. Unicast. You see
+
+272
+00:11:34,160 --> 00:11:36,560
+where the data is going from the server to a single
+
+273
+00:11:36,560 --> 00:11:40,000
+client and multicast
+
+274
+00:11:40,000 --> 00:11:42,480
+is where the data is going from the server
+
+275
+00:11:42,480 --> 00:11:44,279
+to multiple clients. That
+
+276
+00:11:44,279 --> 00:11:47,360
+means unicast is called one to one
+
+277
+00:11:47,360 --> 00:11:50,079
+and multicast is called
+
+278
+00:11:50,079 --> 00:11:52,880
+one to many. That means in unicast, a
+
+279
+00:11:52,880 --> 00:11:55,600
+single client is getting the data from that server
+
+280
+00:11:55,600 --> 00:11:57,760
+and in multicast, multiple
+
+281
+00:11:57,760 --> 00:12:01,279
+clients are able to do it from the server.
+
+282
+00:12:01,279 --> 00:12:02,959
+Your question may come like this:
+
+283
+00:12:02,959 --> 00:12:04,480
+Explain
+
+284
+00:12:04,480 --> 00:12:06,480
+data delivery alternative. In that case,
+
+285
+00:12:06,480 --> 00:12:09,600
+you can give some explanation and
+
+286
+00:12:09,600 --> 00:12:11,920
+some examples and
+
+287
+00:12:11,920 --> 00:12:14,399
+test it.  You can write it in the notebook. Now we will
+
+288
+00:12:14,399 --> 00:12:17,160
+see that the distributed database management
+
+289
+00:12:17,160 --> 00:12:19,760
+process is mainly four processes.
+
+290
+00:12:19,760 --> 00:12:20,959
+It can be transparent
+
+291
+00:12:20,959 --> 00:12:22,399
+management of distributed,
+
+292
+00:12:22,399 --> 00:12:25,360
+fragmented and replicated data. That
+
+293
+00:12:25,360 --> 00:12:27,920
+is, the term transparency that I
+
+294
+00:12:27,920 --> 00:12:34,000
+was talking about is the process of hiding any kind of implementation details from a user.
+
+295
+00:12:36,079 --> 00:12:37,839
+Fragmented means dividing means that
+
+296
+00:12:37,839 --> 00:12:39,839
+resources can come from different places. Data can
+
+297
+00:12:39,839 --> 00:12:41,519
+come from different places and
+
+298
+00:12:41,519 --> 00:12:44,320
+put them in one place. And
+
+299
+00:12:44,320 --> 00:12:46,959
+replicated data means that there can be
+
+300
+00:12:46,959 --> 00:12:50,480
+multiple copies of data in a
+
+301
+00:12:50,480 --> 00:12:52,480
+distributed database management
+
+302
+00:12:52,480 --> 00:12:54,800
+system process. And
+
+303
+00:12:54,800 --> 00:12:57,519
+what will happen from there? Even if there are multiple copies, the user will be able to
+
+304
+00:12:57,519 --> 00:12:59,440
+see them on a single page.
+
+305
+00:12:59,440 --> 00:13:02,639
+This will not create any problem.
+
+306
+00:13:02,639 --> 00:13:05,160
+But if he wants,
+
+307
+00:13:05,160 --> 00:13:08,920
+he can use data from multiple copies. It is
+
+308
+00:13:08,920 --> 00:13:12,160
+improving reliability and availability. That
+
+309
+00:13:12,160 --> 00:13:15,440
+is, the process of distributed database
+
+310
+00:13:15,440 --> 00:13:18,639
+is availability and  Reliability
+
+311
+00:13:18,639 --> 00:13:20,639
+is improving and performance is
+
+312
+00:13:20,639 --> 00:13:24,920
+improving and is it easier and more
+
+313
+00:13:24,920 --> 00:13:27,040
+economical? Now we will see.
+
+314
+00:13:27,040 --> 00:13:28,680
+Transparency. I have been
+
+315
+00:13:28,680 --> 00:13:32,240
+saying for a long time that even if a
+
+316
+00:13:32,240 --> 00:13:35,120
+copy comes from multiple places or a
+
+317
+00:13:35,120 --> 00:13:37,680
+data comes from different sources, the
+
+318
+00:13:37,680 --> 00:13:40,480
+user will not understand it. It means that the
+
+319
+00:13:40,480 --> 00:13:42,320
+user will not have any problem,
+
+320
+00:13:42,320 --> 00:13:44,560
+but so that he can easily access everything
+
+321
+00:13:44,560 --> 00:13:46,720
+or get the
+
+322
+00:13:46,720 --> 00:13:49,760
+data he needs or the
+
+323
+00:13:49,760 --> 00:13:52,639
+information he needs
+
+324
+00:13:52,639 --> 00:13:54,800
+easily. That is why
+
+325
+00:13:54,800 --> 00:13:56,720
+we have to maintain transparency.
+
+326
+00:13:56,720 --> 00:13:59,680
+Transparency is of three types,
+
+327
+00:13:59,680 --> 00:14:04,480
+they are network transparency, replication transparency, fragmentation transparency. So
+
+328
+00:14:06,079 --> 00:14:08,240
+what do you see in network transparency? Suppose a
+
+329
+00:14:08,240 --> 00:14:10,800
+user is using a network. At a
+
+330
+00:14:10,800 --> 00:14:13,120
+time, there can be more than one user.
+
+331
+00:14:13,120 --> 00:14:15,600
+He can use one network. So this
+
+332
+00:14:15,600 --> 00:14:18,079
+work means that multiple users are
+
+333
+00:14:18,079 --> 00:14:20,240
+using the network.  Hiding from a user is
+
+334
+00:14:20,240 --> 00:14:23,120
+network transparency.
+
+335
+00:14:23,120 --> 00:14:25,199
+Replication transparency is being provided. Even though data
+
+336
+00:14:25,199 --> 00:14:28,240
+comes from multiple copies, the page that we want to present
+
+337
+00:14:28,240 --> 00:14:30,240
+to the user as a single copy
+
+338
+00:14:30,240 --> 00:14:33,680
+is
+
+339
+00:14:33,680 --> 00:14:35,360
+replication transparency. For example, if
+
+340
+00:14:35,360 --> 00:14:38,160
+we search Google for something,
+
+341
+00:14:38,160 --> 00:14:41,120
+links do not come to us from multiple resources.
+
+342
+00:14:41,120 --> 00:14:43,680
+We click on the link that we think will
+
+343
+00:14:43,680 --> 00:14:47,680
+get the information if we enter it. So,
+
+344
+00:14:50,000 --> 00:14:52,079
+what is the data coming from multiple places or information coming to
+
+345
+00:14:52,079 --> 00:14:54,240
+us as a user on our single page?
+
+346
+00:14:54,240 --> 00:14:56,560
+This work is replication
+
+347
+00:14:56,560 --> 00:14:58,880
+transparency. Fragmentation
+
+348
+00:14:58,880 --> 00:15:01,680
+transparency is being provided. Even though
+
+349
+00:15:01,680 --> 00:15:04,160
+data comes from multiple locations, how can it be hidden from the user? For example, if
+
+350
+00:15:04,160 --> 00:15:07,680
+we
+
+351
+00:15:07,680 --> 00:15:09,760
+order different types of things on Daraz or
+
+352
+00:15:09,760 --> 00:15:11,519
+search for different types of things,
+
+353
+00:15:11,519 --> 00:15:13,680
+what happens if we search for different brands of
+
+354
+00:15:13,680 --> 00:15:16,480
+products from different companies?
+
+355
+00:15:16,480 --> 00:15:18,720
+If we search with our smartphone, different
+
+356
+00:15:18,720 --> 00:15:20,480
+brands of smartphones
+
+357
+00:15:20,480 --> 00:15:23,040
+come to us. So, if we want to see
+
+358
+00:15:23,040 --> 00:15:24,639
+which place it is?  I don't want to see what is coming from or what is happening or not.
+
+359
+00:15:24,639 --> 00:15:27,600
+This is what
+
+360
+00:15:27,600 --> 00:15:30,959
+fragmentation transparency means, even if it
+
+361
+00:15:30,959 --> 00:15:34,160
+comes from different places and from different locations, it is in front of the user. It means that he
+
+362
+00:15:34,160 --> 00:15:35,920
+needs to know from which place
+
+363
+00:15:35,920 --> 00:15:38,320
+he also needs to know whether his information is
+
+364
+00:15:38,320 --> 00:15:41,680
+in it. This is fragmentation transparency. Fragmentation transparency has
+
+365
+00:15:41,680 --> 00:15:43,920
+three parts,
+
+366
+00:15:43,920 --> 00:15:46,560
+that is, horizontal, vertical and
+
+367
+00:15:46,560 --> 00:15:48,800
+hybrid. Horizontal is row wise and
+
+368
+00:15:48,800 --> 00:15:50,480
+vertical is column wise. This means that
+
+369
+00:15:50,480 --> 00:15:52,920
+the transparency is distributed like this.
+
+370
+00:15:52,920 --> 00:15:56,079
+Now we will see distributed
+
+371
+00:15:56,079 --> 00:15:58,399
+database management issues. So
+
+372
+00:15:58,399 --> 00:16:00,000
+what can be the issues here? See what the
+
+373
+00:16:00,000 --> 00:16:02,399
+distributed database design issues are. Design can be
+
+374
+00:16:02,399 --> 00:16:04,800
+an issue because if
+
+375
+00:16:04,800 --> 00:16:06,519
+we cannot design the
+
+376
+00:16:06,519 --> 00:16:08,880
+database properly, then
+
+377
+00:16:08,880 --> 00:16:11,279
+we will have problems maintaining it.
+
+378
+00:16:11,279 --> 00:16:14,160
+So, if we don't give it, it is distributed query
+
+379
+00:16:14,160 --> 00:16:16,560
+processing. We give a query,
+
+380
+00:16:16,560 --> 00:16:22,079
+if it is not processed properly,
+
+381
+00:16:22,079 --> 00:16:25,720
+it will not be able to give the current answer that the user wants.  We have to
+
+382
+00:16:25,720 --> 00:16:28,560
+implement it very well or the
+
+383
+00:16:28,560 --> 00:16:31,519
+user who is doing the query has to
+
+384
+00:16:31,519 --> 00:16:33,360
+do it properly through which
+
+385
+00:16:33,360 --> 00:16:36,040
+he gets that information from the distributed database. This
+
+386
+00:16:36,040 --> 00:16:38,560
+is called
+
+387
+00:16:38,560 --> 00:16:40,959
+distributed concurrency control.
+
+388
+00:16:40,959 --> 00:16:43,759
+What does concurrency mean when two or more
+
+389
+00:16:43,759 --> 00:16:46,320
+users try to use something at the same time?
+
+390
+00:16:46,320 --> 00:16:48,639
+That is concurrency. It
+
+391
+00:16:48,639 --> 00:16:50,959
+cannot happen many times that more than one person can
+
+392
+00:16:50,959 --> 00:16:52,800
+hang to use it. The
+
+393
+00:16:52,800 --> 00:16:54,880
+system can hang. This
+
+394
+00:16:54,880 --> 00:16:56,959
+is the job of the database management system. It
+
+395
+00:16:56,959 --> 00:17:00,240
+means that the hanging
+
+396
+00:17:00,240 --> 00:17:04,559
+thing happens. This is the job of the
+
+397
+00:17:06,240 --> 00:17:07,600
+distributed database management
+
+398
+00:17:07,600 --> 00:17:10,559
+system. This is replication.
+
+399
+00:17:10,559 --> 00:17:11,839
+Replication means that I was saying a little earlier that there should be
+
+400
+00:17:11,839 --> 00:17:15,039
+multiple copies so that
+
+401
+00:17:15,039 --> 00:17:17,039
+if a copy is deleted from a user,
+
+402
+00:17:17,039 --> 00:17:20,559
+he can use it again from another copy.
+
+403
+00:17:20,559 --> 00:17:22,959
+For example, it may happen many times that
+
+404
+00:17:22,959 --> 00:17:24,959
+something is deleted by a person's hand.
+
+405
+00:17:24,959 --> 00:17:27,280
+If it is copied,  If it is
+
+406
+00:17:27,280 --> 00:17:28,600
+already in the
+
+407
+00:17:28,600 --> 00:17:32,919
+database, then he can reuse it again
+
+408
+00:17:32,919 --> 00:17:36,480
+or recover that information from there. This is
+
+409
+00:17:36,480 --> 00:17:39,120
+called reliability. This is
+
+410
+00:17:39,120 --> 00:17:41,919
+repeatability. This means that it is repeated repeatedly. This
+
+411
+00:17:41,919 --> 00:17:45,520
+means that the data that a user
+
+412
+00:17:45,520 --> 00:17:49,120
+needs may be needed once or more than once. If he
+
+413
+00:17:49,120 --> 00:17:52,000
+wants, he can read that data
+
+414
+00:17:52,000 --> 00:17:55,039
+repeatedly.
+
+415
+00:17:55,039 --> 00:17:56,720
+But the distributed database management
+
+416
+00:17:56,720 --> 00:18:00,160
+system follows this. Parallel
+
+417
+00:18:00,160 --> 00:18:02,320
+database management system means that a
+
+418
+00:18:02,320 --> 00:18:04,480
+database is kept parallel so that the user
+
+419
+00:18:04,480 --> 00:18:07,600
+can access it easily. So let's
+
+420
+00:18:07,600 --> 00:18:09,240
+see the client-server
+
+421
+00:18:09,240 --> 00:18:11,480
+architecture. There is
+
+422
+00:18:11,480 --> 00:18:15,039
+a diagram here. Let's
+
+423
+00:18:15,039 --> 00:18:17,600
+try to understand what is going on here. This
+
+424
+00:18:17,600 --> 00:18:20,240
+is the architecture of our client.
+
+425
+00:18:20,240 --> 00:18:22,280
+This is the server
+
+426
+00:18:22,280 --> 00:18:24,240
+architecture. In the case of the client, there will be
+
+427
+00:18:24,240 --> 00:18:25,840
+a user interface in front of him. There will be an
+
+428
+00:18:25,840 --> 00:18:27,919
+application
+
+429
+00:18:27,919 --> 00:18:31,440
+program. What will he do from there?
+
+430
+00:18:31,440 --> 00:18:33,600
+He will enter the client's database management system there and there
+
+431
+00:18:33,600 --> 00:18:36,400
+he will do a SQL query through the communication software. This
+
+432
+00:18:36,400 --> 00:18:38,960
+means that
+
+433
+00:18:38,960 --> 00:18:41,440
+he will be able to do a data very
+
+434
+00:18:41,440 --> 00:18:44,160
+easily by querying.  You will find it, right? So what happens if
+
+435
+00:18:44,160 --> 00:18:46,799
+a user gives a command to find it and
+
+436
+00:18:46,799 --> 00:18:49,200
+writes a query? The operating
+
+437
+00:18:49,200 --> 00:18:54,559
+system will find that specific data from that server. You will
+
+438
+00:18:54,559 --> 00:18:58,240
+see what processes are done there.
+
+439
+00:18:58,240 --> 00:18:59,679
+When a client
+
+440
+00:18:59,679 --> 00:19:01,919
+has communication software, the server must have a
+
+441
+00:19:01,919 --> 00:19:03,840
+communication software. So the
+
+442
+00:19:03,840 --> 00:19:06,160
+communication will be through some means. That is
+
+443
+00:19:06,160 --> 00:19:08,080
+why there will be communication software between our client and server
+
+444
+00:19:08,080 --> 00:19:12,640
+architecture. What is
+
+445
+00:19:12,640 --> 00:19:15,280
+semantic data controller? Semantic data is
+
+446
+00:19:15,280 --> 00:19:18,160
+a structured
+
+447
+00:19:18,160 --> 00:19:20,480
+data. The meaning of semantic data is structured data that helps
+
+448
+00:19:20,480 --> 00:19:24,559
+our client
+
+449
+00:19:24,559 --> 00:19:26,960
+understand the meaning of the query given and
+
+450
+00:19:26,960 --> 00:19:29,039
+for which operation it means that the
+
+451
+00:19:29,039 --> 00:19:32,080
+user is running it to find out what it is
+
+452
+00:19:32,080 --> 00:19:35,120
+and
+
+453
+00:19:35,120 --> 00:19:38,400
+creates a relationship between the two of them
+
+454
+00:19:38,400 --> 00:19:41,440
+so that the server can access that data very easily
+
+455
+00:19:41,440 --> 00:19:44,320
+and return it to the user. What is
+
+456
+00:19:44,320 --> 00:19:46,559
+query
+
+457
+00:19:46,559 --> 00:19:48,720
+optimizer? What does query optimizer mean?  If you
+
+458
+00:19:48,720 --> 00:19:51,440
+follow the way, you can get the
+
+459
+00:19:51,440 --> 00:19:55,280
+desired result very easily by optimizing it from a query.
+
+460
+00:19:55,280 --> 00:19:56,559
+That is, the
+
+461
+00:19:56,559 --> 00:19:58,600
+query
+
+462
+00:19:58,600 --> 00:20:02,000
+optimizer optimizes or helps the user
+
+463
+00:20:02,000 --> 00:20:07,679
+run the query very quickly.
+
+464
+00:20:07,679 --> 00:20:09,919
+Transaction Manager What is a transaction manager?
+
+465
+00:20:09,919 --> 00:20:14,280
+Transaction means that a data is
+
+466
+00:20:14,280 --> 00:20:16,960
+taken or carried from one place to another.
+
+467
+00:20:16,960 --> 00:20:18,720
+Transaction means that
+
+468
+00:20:18,720 --> 00:20:22,080
+this means that it is taking a data from the server
+
+469
+00:20:22,080 --> 00:20:23,840
+to our client. It
+
+470
+00:20:23,840 --> 00:20:26,400
+means that it thinks about this data. In
+
+471
+00:20:26,400 --> 00:20:28,720
+that case, the
+
+472
+00:20:28,720 --> 00:20:31,280
+transaction manager focuses on which
+
+473
+00:20:31,280 --> 00:20:34,720
+way it takes that data to the user and
+
+474
+00:20:34,720 --> 00:20:37,520
+gets the desired data. It
+
+475
+00:20:37,520 --> 00:20:39,679
+means that
+
+476
+00:20:39,679 --> 00:20:41,360
+it handles the transaction tasks. This is the
+
+477
+00:20:41,360 --> 00:20:44,080
+main thing. Recovery Manager The
+
+478
+00:20:44,080 --> 00:20:47,039
+job of the recovery manager is to recover any data.
+
+479
+00:20:47,039 --> 00:20:50,559
+Suppose if a client
+
+480
+00:20:50,559 --> 00:20:52,480
+needs any data, it is
+
+481
+00:20:52,480 --> 00:20:54,159
+from the server in some way.  In case it has been deleted for some reason,
+
+482
+00:20:54,159 --> 00:20:55,600
+what will it do?
+
+483
+00:20:55,600 --> 00:20:57,679
+Recover the data through the recovery manager and
+
+484
+00:20:57,679 --> 00:21:00,000
+present it to the client. This is the
+
+485
+00:21:00,000 --> 00:21:03,039
+run-time support processor. The
+
+486
+00:21:03,039 --> 00:21:05,600
+job of the run-time support processor is that
+
+487
+00:21:05,600 --> 00:21:10,480
+when a client queries or searches for something through a SQL query,
+
+488
+00:21:14,280 --> 00:21:17,600
+when that data is sent back to the user through
+
+489
+00:21:17,600 --> 00:21:21,360
+that query, it
+
+490
+00:21:21,360 --> 00:21:26,559
+supports the relation of the result or handles it so that this run time is reduced. That is,
+
+491
+00:21:26,559 --> 00:21:28,559
+when a user sits for a long time doing a query,
+
+492
+00:21:28,559 --> 00:21:32,240
+he will break. That is, the main job of this run-time support processor is to query him as quickly as possible and
+
+493
+00:21:32,240 --> 00:21:37,120
+take his data to him. The
+
+494
+00:21:37,120 --> 00:21:39,760
+main job of this run-time support processor is to whom this server
+
+495
+00:21:39,760 --> 00:21:41,360
+is connected.
+
+496
+00:21:41,360 --> 00:21:43,840
+The information of the server is processed from the connected database in the database
+
+497
+00:21:43,840 --> 00:21:46,080
+and then the client can
+
+498
+00:21:46,080 --> 00:21:48,240
+see it again. That is, the main job is that the
+
+499
+00:21:48,240 --> 00:21:50,080
+client
+
+500
+00:21:50,080 --> 00:21:52,240
+will request the server, the server will then scan the data from the database
+
+501
+00:21:52,240 --> 00:21:54,240
+and according to that query, it will return the
+
+502
+00:21:54,240 --> 00:21:59,760
+data that is needed in front of the user.
+
+503
+00:21:59,760 --> 00:22:01,679
+This
+
+504
+00:22:01,679 --> 00:22:03,919
+is the client server architecture.
+
+505
+00:22:03,919 --> 00:22:07,760
+Moreover, we now see the pair to pair
+
+506
+00:22:07,760 --> 00:22:10,880
+component architecture. Here, when
+
+507
+00:22:10,880 --> 00:22:12,799
+a user
+
+508
+00:22:12,799 --> 00:22:16,000
+sends a request to the user processor, what will happen?
+
+509
+00:22:16,000 --> 00:22:17,840
+What will be in the user processor? There will be a
+
+510
+00:22:17,840 --> 00:22:20,080
+user interface handler, a data
+
+511
+00:22:20,080 --> 00:22:22,159
+controller, a global query
+
+512
+00:22:22,159 --> 00:22:24,000
+optimizer, and a distributed
+
+513
+00:22:24,000 --> 00:22:27,480
+execution monitor. This is the
+
+514
+00:22:27,480 --> 00:22:32,480
+part that is the user processor. The rest is when a
+
+515
+00:22:32,480 --> 00:22:35,360
+user makes a request to the system.
+
+516
+00:22:35,360 --> 00:22:39,200
+What will happen in that case? What will he have to do first? He will
+
+517
+00:22:41,440 --> 00:22:44,240
+give his user interface through the user interface handler, which will come in front of him.
+
+518
+00:22:44,240 --> 00:22:47,120
+What is the job of the data controller? He will control it, meaning that the
+
+519
+00:22:47,120 --> 00:22:50,720
+data that the user wants is controlled
+
+520
+00:22:50,720 --> 00:22:52,720
+through the schema, meaning the external schema. This is the
+
+521
+00:22:52,720 --> 00:22:54,880
+global
+
+522
+00:22:54,880 --> 00:22:57,760
+query optimizer. What does global query mean? Queries are mainly of
+
+523
+00:22:57,760 --> 00:23:00,080
+two types, one
+
+524
+00:23:00,080 --> 00:23:02,080
+is local query. This global
+
+525
+00:23:02,080 --> 00:23:04,159
+query and local query will be
+
+526
+00:23:04,159 --> 00:23:07,200
+discussed in detail later. For now,
+
+527
+00:23:07,200 --> 00:23:08,559
+know that there are two types of queries, one is
+
+528
+00:23:08,559 --> 00:23:10,559
+global and the other is
+
+529
+00:23:10,559 --> 00:23:13,280
+What is the job of the global query optimizer? It
+
+530
+00:23:13,280 --> 00:23:15,440
+optimizes the query that the user is doing. It
+
+531
+00:23:15,440 --> 00:23:21,600
+means in which way the user can
+
+532
+00:23:21,600 --> 00:23:24,400
+easily access the specific information that he wants when he makes a query. It shows that it is a
+
+533
+00:23:24,400 --> 00:23:27,520
+distributed execution
+
+534
+00:23:27,520 --> 00:23:32,400
+monitor. It means that
+
+535
+00:23:32,400 --> 00:23:37,120
+when the user executes the process, there is
+
+536
+00:23:37,120 --> 00:23:40,000
+an execution monitor to check whether it is being executed properly. This
+
+537
+00:23:40,000 --> 00:23:42,799
+is the architecture of the user processor.
+
+538
+00:23:42,799 --> 00:23:45,280
+Another processor is the data processor. It
+
+539
+00:23:45,280 --> 00:23:46,799
+consists of three things: the
+
+540
+00:23:46,799 --> 00:23:48,799
+local query processor, the local
+
+541
+00:23:48,799 --> 00:23:51,080
+recovery manager, and the run-time support
+
+542
+00:23:51,080 --> 00:23:53,919
+processor. What is the job of the local query processor?
+
+543
+00:23:53,919 --> 00:24:00,799
+When a user is
+
+544
+00:24:00,799 --> 00:24:03,919
+looking for a specific query through a global query, he will search for it
+
+545
+00:24:03,919 --> 00:24:06,480
+from the database that will be there locally
+
+546
+00:24:06,480 --> 00:24:08,480
+through query processing. That means the query processor will process the query
+
+547
+00:24:08,480 --> 00:24:10,000
+through query processing.  It
+
+548
+00:24:10,000 --> 00:24:12,799
+means that the user will find the data even if the
+
+549
+00:24:12,799 --> 00:24:16,000
+database has a certain number of servers
+
+550
+00:24:16,000 --> 00:24:18,799
+or information, what will he
+
+551
+00:24:18,799 --> 00:24:21,600
+do? He will check it locally. This is the
+
+552
+00:24:21,600 --> 00:24:27,039
+local recovery manager.
+
+553
+00:24:27,039 --> 00:24:29,120
+If any data is deleted or lost for some reason in the local data,
+
+554
+00:24:29,120 --> 00:24:30,960
+it will recover it
+
+555
+00:24:30,960 --> 00:24:33,039
+and present it to the user. The
+
+556
+00:24:33,039 --> 00:24:36,320
+last
+
+557
+00:24:36,320 --> 00:24:43,120
+thing we need at run time is the run time support processor. If the
+
+558
+00:24:43,120 --> 00:24:46,960
+system response is quick based on the query that the user has made, that is the
+
+559
+00:24:46,960 --> 00:24:48,679
+run time support
+
+560
+00:24:48,679 --> 00:24:52,640
+processor. See here. My
+
+561
+00:24:52,640 --> 00:24:54,960
+distributed execution monitor is
+
+562
+00:24:54,960 --> 00:24:59,919
+connected to the user interface because it is to
+
+563
+00:25:02,080 --> 00:25:03,840
+show whether the execution of our distribution is happening properly or not. It is to
+
+564
+00:25:03,840 --> 00:25:05,919
+show it again on the user interface so that the
+
+565
+00:25:05,919 --> 00:25:08,080
+user can understand it. And the run time
+
+566
+00:25:08,080 --> 00:25:10,320
+supporter is connected to our local query
+
+567
+00:25:10,320 --> 00:25:14,120
+processor because when
+
+568
+00:25:14,120 --> 00:25:17,679
+a query is run,  In that case,
+
+569
+00:25:17,679 --> 00:25:19,760
+what he has to do is first
+
+570
+00:25:19,760 --> 00:25:21,520
+go through the local query processor and then
+
+571
+00:25:21,520 --> 00:25:23,840
+it will be presented to the user through the system response.
+
+572
+00:25:23,840 --> 00:25:26,400
+You see, the user
+
+573
+00:25:26,400 --> 00:25:28,640
+interface handler, data controller, these
+
+574
+00:25:28,640 --> 00:25:32,559
+two are the external schema and the data
+
+575
+00:25:32,559 --> 00:25:34,400
+controller, but there is another part, that
+
+576
+00:25:34,400 --> 00:25:36,320
+is the global conceptual schema. The data
+
+577
+00:25:36,320 --> 00:25:38,559
+controller can be the data controller and the global
+
+578
+00:25:38,559 --> 00:25:41,200
+query must be the global conceptual
+
+579
+00:25:41,200 --> 00:25:46,200
+schema. The local query processor is the local
+
+580
+00:25:46,200 --> 00:25:49,039
+conceptual schema. The local recovery
+
+581
+00:25:49,039 --> 00:25:52,240
+manager is the system log and the run-time
+
+582
+00:25:52,240 --> 00:25:56,760
+support processor is the local internal
+
+583
+00:25:56,760 --> 00:25:59,120
+schema. This is the pair to pair
+
+584
+00:25:59,120 --> 00:26:02,320
+connection component architecture. There are two
+
+585
+00:26:02,320 --> 00:26:04,159
+processors, one is the user processor and the
+
+586
+00:26:04,159 --> 00:26:05,840
+other is the data processor. And they will be
+
+587
+00:26:05,840 --> 00:26:07,760
+connected to the database. When the user makes a
+
+588
+00:26:07,760 --> 00:26:11,360
+request, on that basis,
+
+589
+00:26:11,360 --> 00:26:13,279
+what will he do first is to process the user. The
+
+590
+00:26:13,279 --> 00:26:15,440
+system will respond to him by processing the data.
+
+591
+00:26:15,440 --> 00:26:18,000
+This is the pair to
+
+592
+00:26:18,000 --> 00:26:19,400
+pair component
+
+593
+00:26:19,400 --> 00:26:22,159
+architecture. Now let's see the mediator or
+
+594
+00:26:22,159 --> 00:26:25,520
+Wrapper architecture When a user
+
+595
+00:26:25,520 --> 00:26:28,000
+makes a request, there will be multiple media
+
+596
+00:26:28,000 --> 00:26:32,080
+mediators, meaning the mediators are
+
+597
+00:26:32,080 --> 00:26:34,159
+interconnected with each other,
+
+598
+00:26:34,159 --> 00:26:36,960
+so what will they do? They will wrap the
+
+599
+00:26:36,960 --> 00:26:39,360
+data through this medium or through the mediator. The
+
+600
+00:26:39,360 --> 00:26:41,679
+job of the wrapper is to
+
+601
+00:26:41,679 --> 00:26:44,159
+wrap. So how does the wrapper mainly work? It can
+
+602
+00:26:44,159 --> 00:26:46,240
+work as an adapter.
+
+603
+00:26:46,240 --> 00:26:48,799
+From there, the wrapper gives the database
+
+604
+00:26:48,799 --> 00:26:50,400
+management system, that is, the database
+
+605
+00:26:50,400 --> 00:26:52,000
+management system, which we were talking about a little
+
+606
+00:26:52,000 --> 00:26:55,039
+earlier, meaning in the fast part of the video.
+
+607
+00:26:55,039 --> 00:26:57,679
+It is a software that manages the database, which
+
+608
+00:26:57,679 --> 00:26:59,039
+means the distributed database,
+
+609
+00:26:59,039 --> 00:27:03,360
+or
+
+610
+00:27:03,360 --> 00:27:07,760
+it controls all the tasks. So when the user
+
+611
+00:27:07,760 --> 00:27:09,679
+makes a request,
+
+612
+00:27:09,679 --> 00:27:11,840
+what will happen through different media? Who will be
+
+613
+00:27:11,840 --> 00:27:14,240
+connected to our software? It will be connected to it
+
+614
+00:27:14,240 --> 00:27:16,000
+through the wrapper. The wrapper
+
+615
+00:27:16,000 --> 00:27:19,600
+acts as an adapter. This is our
+
+616
+00:27:19,600 --> 00:27:22,080
+DBMS, that is, the database management
+
+617
+00:27:22,080 --> 00:27:24,000
+system, that is, who is
+
+618
+00:27:24,000 --> 00:27:26,080
+connected to the direct database,
+
+619
+00:27:26,080 --> 00:27:29,200
+right? When a user
+
+620
+00:27:29,200 --> 00:27:31,679
+makes a request, different types of  What happens through the media is that the
+
+621
+00:27:31,679 --> 00:27:34,640
+database
+
+622
+00:27:34,640 --> 00:27:36,640
+management system is getting
+
+623
+00:27:36,640 --> 00:27:38,799
+access to the database directly through the application
+
+624
+00:27:38,799 --> 00:27:46,000
+and from there, what happens is that the
+
+625
+00:27:46,000 --> 00:27:48,159
+system
+
+626
+00:27:48,159 --> 00:27:50,720
+responds to it in the same way, taking the information it needs from the database. This is
+
+627
+00:27:50,720 --> 00:27:53,960
+a diagram of the mediator or wrap architecture. What happens in
+
+628
+00:27:53,960 --> 00:27:56,720
+this is that when the user
+
+629
+00:27:56,720 --> 00:27:59,679
+makes a request, he gets access when the
+
+630
+00:27:59,679 --> 00:28:01,360
+system responds in the same way.
+
+631
+00:28:01,360 --> 00:28:03,440
+What happens first from the database is that the database
+
+632
+00:28:03,440 --> 00:28:04,799
+management system software
+
+633
+00:28:04,799 --> 00:28:06,880
+goes there, it wraps, that is, it
+
+634
+00:28:06,880 --> 00:28:09,200
+goes to the mediator through the wrap.
+
+635
+00:28:09,200 --> 00:28:10,720
+What does it do through the mediator? The
+
+636
+00:28:10,720 --> 00:28:12,960
+system will respond to the user. So
+
+637
+00:28:12,960 --> 00:28:15,640
+this is the mediator or wrap
+
+638
+00:28:15,640 --> 00:28:18,080
+architecture. So far in today's video,
+
+639
+00:28:18,080 --> 00:28:19,919
+we have seen many things today, that
+
+640
+00:28:19,919 --> 00:28:21,120
+is, centralized computing,
+
+641
+00:28:21,120 --> 00:28:23,279
+distributed computing, centralized
+
+642
+00:28:23,279 --> 00:28:25,520
+database system, distributed database
+
+643
+00:28:25,520 --> 00:28:27,600
+system, file system, data delivery, alternative
+
+644
+00:28:27,600 --> 00:28:30,039
+data delivery, and
+
+645
+00:28:30,039 --> 00:28:32,880
+then the database.  I saw the processes,
+
+646
+00:28:32,880 --> 00:28:38,320
+transparency and their types, I
+
+647
+00:28:40,240 --> 00:28:42,240
+saw the issues that can occur in distributed databases, and I saw three architectures,
+
+648
+00:28:42,240 --> 00:28:44,159
+one is client-
+
+649
+00:28:44,159 --> 00:28:45,679
+server architecture, one is peer-to-
+
+650
+00:28:45,679 --> 00:28:47,440
+peer architecture, and the other is
+
+651
+00:28:47,440 --> 00:28:49,720
+mediator and wrap
+
+652
+00:28:49,720 --> 00:28:52,720
+architecture. I hope you understand all the topics.
+
+653
+00:28:52,720 --> 00:28:54,640
+If anyone has any questions, you
+
+654
+00:28:54,640 --> 00:28:56,720
+can comment on me. Today's
+
+655
+00:28:56,720 --> 00:28:58,159
+video is for those who have not
+
+656
+00:28:58,159 --> 00:28:59,760
+subscribed to the channel yet. Please
+
+657
+00:28:59,760 --> 00:29:01,279
+like the video, comment,
+
+658
+00:29:01,279 --> 00:29:03,279
+share, and thank you for watching the video. May
+
+659
+00:29:03,279 --> 00:29:06,919
+Allah Hafez

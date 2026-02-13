@@ -1,0 +1,56 @@
+body {
+    font-family: Arial, sans-serif;
+    width: 300px;
+    padding: 10px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 16px;
+}
+
+button {
+    padding: 5px;
+    font-size: 14px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+button:hover:not(:disabled) {
+    background-color: #0056b3;
+}
+
+#stop {
+    background-color: #dc3545;
+}
+
+#stop:hover:not(:disabled) {
+    background-color: #c82333;
+}
+
+#status {
+    margin-top: 10px;
+    color: #333;
+    font-size: 12px;
+    max-height: 100px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+#subtitles {
+    border-top: 1px solid #ddd;
+    padding-top: 5px;
+}

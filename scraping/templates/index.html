@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Subtitle Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff0000;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #ff0000;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #cc0000;
+        }
+
+        #result {
+            margin-top: 30px;
+            display: none;
+        }
+
+        #subtitleText {
+            white-space: pre-wrap;
+            background: #f8f8f8;
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        #playSound {
+            margin-top: 15px;
+            background-color: #007bff;
+        }
+
+        #playSound:hover {
+            background-color: #0056b3;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            input, select, button {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>YouTube Subtitle Generator</h1>
+        <form id="subtitleForm">
+            <label for="video_id">YouTube Video ID:</label>
+            <input type="text" id="video_id" name="video_id" placeholder="e.g., dQw4w9WgXcQ" required>
+            
+            <label for="input_lang">Video Language:</label>
+            <select id="input_lang" name="input_lang">
+                <option value="en">English (en)</option>
+                <option value="es">Spanish (es)</option>
+                <option value="fr">French (fr)</option>
+                <option value="de">German (de)</option>
+                <option value="bn">Bengali (bn)</option>
+            </select>
+            
+            <label for="output_lang">Output Language:</label>
+            <select id="output_lang" name="output_lang">
+                <option value="en">English (en)</option>
+                <option value="es">Spanish (es)</option>
+                <option value="fr">French (fr)</option>
+                <option value="de">German (de)</option>
+                <option value="bn">Bengali (bn)</option>
+            </select>
+            
+            <button type="submit">Generate Subtitles</button>
+        </form>
+        
+        <div id="result">
+            <h2>Generated Subtitles</h2>
+            <pre id="subtitleText"></pre>
+            <button id="playSound" style="display: none;">🔊 Play Subtitles</button>
+        </div>
+    </div>
+
+    <script>
+        // Voice loading management
+        let voicesLoaded = false;
+        
+        async function loadVoices() {
+            if (voicesLoaded) return;
+            return new Promise(resolve => {
+                const synth = window.speechSynthesis;
+                let voices = synth.getVoices();
+                if (voices.length) {
+                    voicesLoaded = true;
+                    resolve();
+                    return;
+                }
+                
+                synth.onvoiceschanged = () => {
+                    voicesLoaded = true;
+                    resolve();
+                };
+            });
+        }
+
+        // Initial voice loading attempt
+        window.speechSynthesis.getVoices();
+
+        document.getElementById('subtitleForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const videoId = document.getElementById('video_id').value;
+            const inputLang = document.getElementById('input_lang').value;
+            const outputLang = document.getElementById('output_lang').value;
+
+            try {
+                const response = await fetch('/generate_subtitles', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ video_id: videoId, input_lang: inputLang, output_lang: outputLang })
+                });
+
+                const data = await response.json();
+                const subtitleText = document.getElementById('subtitleText');
+                const playButton = document.getElementById('playSound');
+                const resultDiv = document.getElementById('result');
+
+                if (data.error) {
+                    subtitleText.textContent = `Error: ${data.error}`;
+                    playButton.style.display = 'none';
+                } else {
+                    subtitleText.textContent = data.subtitles;
+                    playButton.style.display = 'block';
+                    resultDiv.style.display = 'block';
+                }
+            } catch (error) {
+                console.error('Fetch error:', error);
+                subtitleText.textContent = 'Error connecting to server';
+            }
+        });
+
+        document.getElementById('playSound').addEventListener('click', async () => {
+            if (!('speechSynthesis' in window)) {
+                alert('Text-to-speech not supported in your browser');
+                return;
+            }
+
+            try {
+                await loadVoices();
+                const synth = window.speechSynthesis;
+                const text = document.getElementById('subtitleText').textContent;
+                const outputLang = document.getElementById('output_lang').value;
+                
+                // Find appropriate voice
+                const voices = synth.getVoices();
+                const voice = voices.find(v => v.lang === outputLang) || 
+                            voices.find(v => v.lang.startsWith(outputLang)) || 
+                            voices.find(v => v.default);
+
+                if (!voice) {
+                    alert('No suitable voice available for selected language');
+                    return;
+                }
+
+                // Stop any current speech
+                synth.cancel();
+
+                // Create new utterance
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.voice = voice;
+                utterance.lang = outputLang;
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 1;
+
+                // Mobile browser workaround
+                setTimeout(() => {
+                    synth.speak(utterance);
+                }, 100);
+
+            } catch (error) {
+                console.error('Text-to-speech error:', error);
+                alert('Error generating speech');
+            }
+        });
+    </script>
+</body>
+</html>
